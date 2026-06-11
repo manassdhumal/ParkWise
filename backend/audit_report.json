@@ -1,0 +1,345 @@
+{
+  "counts": {
+    "parkingClusters": 434,
+    "parkingRates": 1314,
+    "availabilityRecords": 434,
+    "pointOfInterests": 5,
+    "searchLogs": 0
+  },
+  "metrics": {
+    "discovery": {
+      "p50": 20.88,
+      "p95": 275.731,
+      "p99": 285.0182
+    },
+    "hydration": {
+      "p50": 21.65,
+      "p95": 96.822,
+      "p99": 104.75639999999999
+    },
+    "scoring": {
+      "p50": 0.07,
+      "p95": 0.24500000000000133,
+      "p99": 1.6889999999999974
+    },
+    "total": {
+      "p50": 85.715,
+      "p95": 317.8525000000001,
+      "p99": 410.6104999999999
+    }
+  },
+  "matrix": [
+    {
+      "target": "Inorbit Mall Vashi",
+      "candidateCount": 10,
+      "top5": [
+        {
+          "clusterName": "Inorbit Mall Vashi Parking 4",
+          "distance": 69,
+          "price": "56 INR",
+          "availability": "AVAILABLE",
+          "score": 0.796,
+          "scoreBreakdown": {
+            "distance": 0.77,
+            "availability": 1,
+            "price": 0.44,
+            "reliability": 1
+          },
+          "reason": "Nearby verified parking with high availability and moderate pricing."
+        },
+        {
+          "clusterName": "Inorbit Mall Vashi Parking 6",
+          "distance": 124,
+          "price": "25 INR",
+          "availability": "AVAILABLE",
+          "score": 0.785,
+          "scoreBreakdown": {
+            "distance": 0.59,
+            "availability": 1,
+            "price": 0.75,
+            "reliability": 1
+          },
+          "reason": "Nearby verified parking with high availability and moderate pricing."
+        },
+        {
+          "clusterName": "Inorbit Mall Vashi Parking 5",
+          "distance": 96,
+          "price": "52 INR",
+          "availability": "AVAILABLE",
+          "score": 0.768,
+          "scoreBreakdown": {
+            "distance": 0.68,
+            "availability": 1,
+            "price": 0.48,
+            "reliability": 1
+          },
+          "reason": "Nearby verified parking with high availability and moderate pricing."
+        },
+        {
+          "clusterName": "Inorbit Mall Vashi Parking 5",
+          "distance": 113,
+          "price": "46 INR",
+          "availability": "AVAILABLE",
+          "score": 0.758,
+          "scoreBreakdown": {
+            "distance": 0.62,
+            "availability": 1,
+            "price": 0.54,
+            "reliability": 1
+          },
+          "reason": "Nearby verified parking with high availability and moderate pricing."
+        },
+        {
+          "clusterName": "Inorbit Mall Vashi Parking 10",
+          "distance": 182,
+          "price": "21 INR",
+          "availability": "AVAILABLE",
+          "score": 0.715,
+          "scoreBreakdown": {
+            "distance": 0.39,
+            "availability": 1,
+            "price": 0.79,
+            "reliability": 1
+          },
+          "reason": "verified parking with high availability and moderate pricing."
+        }
+      ]
+    },
+    {
+      "target": "BKC",
+      "candidateCount": 10,
+      "top5": [
+        {
+          "clusterName": "BKC Parking 1",
+          "distance": 58,
+          "price": "61 INR",
+          "availability": "AVAILABLE",
+          "score": 0.75,
+          "scoreBreakdown": {
+            "distance": 0.81,
+            "availability": 1,
+            "price": 0.39,
+            "reliability": 0.5
+          },
+          "reason": "Closest unverified parking with high availability and premium pricing."
+        },
+        {
+          "clusterName": "BKC Parking 13",
+          "distance": 78,
+          "price": "84 INR",
+          "availability": "AVAILABLE",
+          "score": 0.729,
+          "scoreBreakdown": {
+            "distance": 0.74,
+            "availability": 1,
+            "price": 0.16,
+            "reliability": 1
+          },
+          "reason": "Nearby verified parking with high availability and premium pricing."
+        },
+        {
+          "clusterName": "BKC Parking 11",
+          "distance": 174,
+          "price": "52 INR",
+          "availability": "AVAILABLE",
+          "score": 0.664,
+          "scoreBreakdown": {
+            "distance": 0.42,
+            "availability": 1,
+            "price": 0.48,
+            "reliability": 1
+          },
+          "reason": "verified parking with high availability and moderate pricing."
+        },
+        {
+          "clusterName": "BKC Parking 1",
+          "distance": 181,
+          "price": "76 INR",
+          "availability": "AVAILABLE",
+          "score": 0.606,
+          "scoreBreakdown": {
+            "distance": 0.4,
+            "availability": 1,
+            "price": 0.24,
+            "reliability": 1
+          },
+          "reason": "verified parking with high availability and premium pricing."
+        },
+        {
+          "clusterName": "BKC Parking 9",
+          "distance": 238,
+          "price": "50 INR",
+          "availability": "AVAILABLE",
+          "score": 0.582,
+          "scoreBreakdown": {
+            "distance": 0.21,
+            "availability": 1,
+            "price": 0.5,
+            "reliability": 1
+          },
+          "reason": "verified parking with high availability and moderate pricing."
+        }
+      ]
+    },
+    {
+      "target": "Airport T2",
+      "status": "NO_PARKING_FOUND"
+    },
+    {
+      "target": "Andheri Station",
+      "candidateCount": 10,
+      "top5": [
+        {
+          "clusterName": "Andheri Station Parking 7",
+          "distance": 110,
+          "price": "23 INR",
+          "availability": "AVAILABLE",
+          "score": 0.808,
+          "scoreBreakdown": {
+            "distance": 0.63,
+            "availability": 1,
+            "price": 0.77,
+            "reliability": 1
+          },
+          "reason": "Nearby verified parking with high availability and moderate pricing."
+        },
+        {
+          "clusterName": "Andheri Station Parking 5",
+          "distance": 108,
+          "price": "50 INR",
+          "availability": "AVAILABLE",
+          "score": 0.756,
+          "scoreBreakdown": {
+            "distance": 0.64,
+            "availability": 1,
+            "price": 0.5,
+            "reliability": 1
+          },
+          "reason": "Nearby verified parking with high availability and moderate pricing."
+        },
+        {
+          "clusterName": "Andheri Station Parking 5",
+          "distance": 153,
+          "price": "27 INR",
+          "availability": "AVAILABLE",
+          "score": 0.741,
+          "scoreBreakdown": {
+            "distance": 0.49,
+            "availability": 1,
+            "price": 0.73,
+            "reliability": 1
+          },
+          "reason": "verified parking with high availability and moderate pricing."
+        },
+        {
+          "clusterName": "Andheri Station Parking 8",
+          "distance": 163,
+          "price": "54 INR",
+          "availability": "AVAILABLE",
+          "score": 0.674,
+          "scoreBreakdown": {
+            "distance": 0.46,
+            "availability": 1,
+            "price": 0.46,
+            "reliability": 1
+          },
+          "reason": "verified parking with high availability and moderate pricing."
+        },
+        {
+          "clusterName": "Andheri Station Parking 11",
+          "distance": 152,
+          "price": "53 INR",
+          "availability": "AVAILABLE",
+          "score": 0.642,
+          "scoreBreakdown": {
+            "distance": 0.49,
+            "availability": 1,
+            "price": 0.47,
+            "reliability": 0.5
+          },
+          "reason": "unverified parking with high availability and moderate pricing."
+        }
+      ]
+    },
+    {
+      "target": "Palm Beach Road",
+      "candidateCount": 5,
+      "top5": [
+        {
+          "clusterName": "Palm Beach Road Parking 6",
+          "distance": 211,
+          "price": "FREE",
+          "availability": "AVAILABLE",
+          "score": 0.669,
+          "scoreBreakdown": {
+            "distance": 0.3,
+            "availability": 1,
+            "price": 1,
+            "reliability": 0.5
+          },
+          "reason": "unverified parking with high availability and low pricing."
+        },
+        {
+          "clusterName": "Palm Beach Road Parking 3",
+          "distance": 257,
+          "price": "FREE",
+          "availability": "AVAILABLE",
+          "score": 0.658,
+          "scoreBreakdown": {
+            "distance": 0.14,
+            "availability": 1,
+            "price": 1,
+            "reliability": 1
+          },
+          "reason": "verified parking with high availability and low pricing."
+        },
+        {
+          "clusterName": "Palm Beach Road Parking 4",
+          "distance": 269,
+          "price": "FREE",
+          "availability": "AVAILABLE",
+          "score": 0.641,
+          "scoreBreakdown": {
+            "distance": 0.1,
+            "availability": 1,
+            "price": 1,
+            "reliability": 1
+          },
+          "reason": "verified parking with high availability and low pricing."
+        },
+        {
+          "clusterName": "Palm Beach Road Parking 2",
+          "distance": 277,
+          "price": "FREE",
+          "availability": "AVAILABLE",
+          "score": 0.58,
+          "scoreBreakdown": {
+            "distance": 0.08,
+            "availability": 1,
+            "price": 1,
+            "reliability": 0.5
+          },
+          "reason": "unverified parking with high availability and low pricing."
+        },
+        {
+          "clusterName": "Palm Beach Road Parking 13",
+          "distance": 287,
+          "price": "FREE",
+          "availability": "AVAILABLE",
+          "score": 0.567,
+          "scoreBreakdown": {
+            "distance": 0.04,
+            "availability": 1,
+            "price": 1,
+            "reliability": 0.5
+          },
+          "reason": "unverified parking with high availability and low pricing."
+        }
+      ]
+    }
+  ],
+  "edgeCases": {
+    "caseANoParking": "Location not found"
+  },
+  "searchLogsGenerated": 25
+}

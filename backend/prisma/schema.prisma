@@ -4,8 +4,9 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../generated/prisma"
+  engineType = "library"
 }
 
 datasource db {
@@ -145,44 +146,60 @@ enum AuditEntityType {
   USER
   LOCATION_NODE
   DATA_SOURCE
-  
+
   PARKING_CLUSTER
   PARKING_SPOT
   PARKING_RATE
-  
+
   AVAILABILITY_RECORD
   EVENT
-  
+
   SEARCH_LOG
   RECOMMENDATION
-  
+
   SYSTEM_CONFIG
 }
 
-model LocationNode {
-  id             String           @id @default(uuid())
-  name           String
-  slug           String           @unique
-  nodeType       LocationNodeType
+enum POICategory {
+  TRANSPORT
+  RETAIL
+  BUSINESS
+  HEALTHCARE
+  EDUCATION
+  TOURISM
+  SPORTS
+  GOVERNMENT
+  RELIGIOUS
+  HOSPITALITY
+  INFRASTRUCTURE
+}
 
-  parentId       String?
-  parent         LocationNode?    @relation("LocationHierarchy", fields: [parentId], references: [id])
-  children       LocationNode[]   @relation("LocationHierarchy")
+model LocationNode {
+  id       String           @id @default(uuid())
+  name     String
+  slug     String           @unique
+  nodeType LocationNodeType
+
+  parentId String?
+  parent   LocationNode?  @relation("LocationHierarchy", fields: [parentId], references: [id])
+  children LocationNode[] @relation("LocationHierarchy")
 
   parkingClusters ParkingCluster[]
   events          Event[]
   searchLogs      SearchLog[]
 
-  latitude       Float?
-  longitude      Float?
-  geom           Unsupported("geography(Point, 4326)")?
-  boundary       Unsupported("geography(Polygon, 4326)")?
+  latitude  Float?
+  longitude Float?
+  geom      Unsupported("geography(Point, 4326)")?
+  boundary  Unsupported("geography(Polygon, 4326)")?
 
   metadata       Json?
   searchKeywords String[]
 
-  createdAt      DateTime         @default(now())
-  updatedAt      DateTime         @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  pointOfInterests PointOfInterest[]
 
   @@index([parentId])
 }
@@ -195,32 +212,34 @@ model DataSource {
   reliabilityScore Int            @default(100)
   isActive         Boolean        @default(true)
   metadata         Json?
-  
-  parkingRates     ParkingRate[]
+
+  parkingRates        ParkingRate[]
   availabilityRecords AvailabilityRecord[]
   events              Event[]
-  
-  createdAt        DateTime       @default(now())
-  updatedAt        DateTime       @updatedAt
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  pointOfInterests PointOfInterest[]
 
   @@index([sourceType])
 }
 
 model User {
-  id               String       @id @default(uuid())
-  authProviderId   String       @unique
-  name             String
-  email            String       @unique
-  role             UserRole     @default(USER)
-  trustScore       Int          @default(50)
-  preferences      Json?        
-  
-  searchLogs       SearchLog[]
-  recommendations  Recommendation[]
-  auditLogs        AuditLog[]
-  
-  createdAt        DateTime     @default(now())
-  updatedAt        DateTime     @updatedAt
+  id             String   @id @default(uuid())
+  authProviderId String   @unique
+  name           String
+  email          String   @unique
+  role           UserRole @default(USER)
+  trustScore     Int      @default(50)
+  preferences    Json?
+
+  searchLogs      SearchLog[]
+  recommendations Recommendation[]
+  auditLogs       AuditLog[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([role])
 }
@@ -233,26 +252,28 @@ model ParkingCluster {
   totalCapacity      Int?
   isActive           Boolean            @default(true)
   verificationStatus VerificationStatus @default(PENDING)
-  
-  locationNodeId     String
-  locationNode       LocationNode       @relation(fields: [locationNodeId], references: [id])
-  
-  parkingSpots       ParkingSpot[]
-  parkingRates       ParkingRate[]
+
+  locationNodeId String
+  locationNode   LocationNode @relation(fields: [locationNodeId], references: [id])
+
+  parkingSpots        ParkingSpot[]
+  parkingRates        ParkingRate[]
   availabilityRecords AvailabilityRecord[]
   events              Event[]
   searchLogs          SearchLog[]
   recommendations     Recommendation[]
-  
-  latitude           Float?
-  longitude          Float?
-  geom               Unsupported("geography(Point, 4326)")?
-  boundary           Unsupported("geography(Polygon, 4326)")?
-  
-  metadata           Json?
-  
-  createdAt          DateTime           @default(now())
-  updatedAt          DateTime           @updatedAt
+
+  latitude  Float?
+  longitude Float?
+  geom      Unsupported("geography(Point, 4326)")?
+  boundary  Unsupported("geography(Polygon, 4326)")?
+
+  metadata Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  poiAssociations POIParkingAssociation[]
 
   @@index([locationNodeId])
   @@index([clusterType])
@@ -260,75 +281,75 @@ model ParkingCluster {
 }
 
 model ParkingSpot {
-  id                 String             @id @default(uuid())
-  
-  clusterId          String
-  cluster            ParkingCluster     @relation(fields: [clusterId], references: [id])
-  
-  spotIdentifier     String             
-  spotType           ParkingSpotType
-  level              String?            
-  
+  id String @id @default(uuid())
+
+  clusterId String
+  cluster   ParkingCluster @relation(fields: [clusterId], references: [id])
+
+  spotIdentifier String
+  spotType       ParkingSpotType
+  level          String?
+
   isAccessible       Boolean            @default(false)
   hasEVCharging      Boolean            @default(false)
   isActive           Boolean            @default(true)
   verificationStatus VerificationStatus @default(PENDING)
-  
-  geom               Unsupported("geography(Point, 4326)")?
-  metadata           Json?
-  
-  createdAt          DateTime           @default(now())
-  updatedAt          DateTime           @updatedAt
+
+  geom     Unsupported("geography(Point, 4326)")?
+  metadata Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@unique([clusterId, spotIdentifier])
   @@index([clusterId])
 }
 
 model ParkingRate {
-  id                 String             @id @default(uuid())
-  
-  clusterId          String
-  cluster            ParkingCluster     @relation(fields: [clusterId], references: [id])
-  
-  dataSourceId       String?
-  dataSource         DataSource?        @relation(fields: [dataSourceId], references: [id])
-  
-  rateType           RateType
-  basePrice          Decimal?           @db.Decimal(10, 2)
-  currency           String             @default("INR")
-  isFree             Boolean            @default(false)
-  
+  id String @id @default(uuid())
+
+  clusterId String
+  cluster   ParkingCluster @relation(fields: [clusterId], references: [id])
+
+  dataSourceId String?
+  dataSource   DataSource? @relation(fields: [dataSourceId], references: [id])
+
+  rateType  RateType
+  basePrice Decimal? @db.Decimal(10, 2)
+  currency  String   @default("INR")
+  isFree    Boolean  @default(false)
+
   validFrom          DateTime?
   validTo            DateTime?
   isActive           Boolean            @default(true)
   verificationStatus VerificationStatus @default(PENDING)
-  
-  metadata           Json?
-  
-  createdAt          DateTime           @default(now())
-  updatedAt          DateTime           @updatedAt
+
+  metadata Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([clusterId])
 }
 
 model AvailabilityRecord {
-  id                  BigInt                 @id @default(autoincrement())
-  
-  clusterId           String
-  cluster             ParkingCluster         @relation(fields: [clusterId], references: [id])
-  
-  dataSourceId        String
-  dataSource          DataSource             @relation(fields: [dataSourceId], references: [id])
-  
-  recordType          AvailabilityRecordType
-  status              AvailabilityStatus
-  
+  id BigInt @id @default(autoincrement())
+
+  clusterId String
+  cluster   ParkingCluster @relation(fields: [clusterId], references: [id])
+
+  dataSourceId String
+  dataSource   DataSource @relation(fields: [dataSourceId], references: [id])
+
+  recordType AvailabilityRecordType
+  status     AvailabilityStatus
+
   availableCount      Int?
-  occupancyPercentage Decimal?               @db.Decimal(5,2)
-  confidenceScore     Int                    @default(50)
-  
-  recordedAt          DateTime               @default(now())
-  metadata            Json?
+  occupancyPercentage Decimal? @db.Decimal(5, 2)
+  confidenceScore     Int      @default(50)
+
+  recordedAt DateTime @default(now())
+  metadata   Json?
 
   @@index([clusterId, recordedAt(sort: Desc)])
   @@index([dataSourceId])
@@ -336,39 +357,39 @@ model AvailabilityRecord {
 }
 
 model Event {
-  id                 String             @id @default(uuid())
-  title              String
-  slug               String             @unique
-  
+  id    String @id @default(uuid())
+  title String
+  slug  String @unique
+
   eventType          EventType
   expectedAttendance Int?
   impactRadiusMeters Int?
-  
-  startTime          DateTime
-  endTime            DateTime
-  
-  locationNodeId     String?
-  locationNode       LocationNode?      @relation(fields: [locationNodeId], references: [id])
-  
-  parkingClusterId   String?
-  parkingCluster     ParkingCluster?    @relation(fields: [parkingClusterId], references: [id])
-  
-  dataSourceId       String?
-  dataSource         DataSource?        @relation(fields: [dataSourceId], references: [id])
-  
+
+  startTime DateTime
+  endTime   DateTime
+
+  locationNodeId String?
+  locationNode   LocationNode? @relation(fields: [locationNodeId], references: [id])
+
+  parkingClusterId String?
+  parkingCluster   ParkingCluster? @relation(fields: [parkingClusterId], references: [id])
+
+  dataSourceId String?
+  dataSource   DataSource? @relation(fields: [dataSourceId], references: [id])
+
   verificationStatus VerificationStatus @default(PENDING)
   isActive           Boolean            @default(true)
-  
-  geom               Unsupported("geography(Point, 4326)")?
-  boundary           Unsupported("geography(Polygon, 4326)")?
-  
-  metadata           Json?
-  
-  searchLogs         SearchLog[]
-  recommendations    Recommendation[]
-  
-  createdAt          DateTime           @default(now())
-  updatedAt          DateTime           @updatedAt
+
+  geom     Unsupported("geography(Point, 4326)")?
+  boundary Unsupported("geography(Polygon, 4326)")?
+
+  metadata Json?
+
+  searchLogs      SearchLog[]
+  recommendations Recommendation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([locationNodeId])
   @@index([parkingClusterId])
@@ -378,34 +399,34 @@ model Event {
 }
 
 model SearchLog {
-  id                 BigInt          @id @default(autoincrement())
-  
+  id BigInt @id @default(autoincrement())
+
   searchType         SearchType
   queryText          String?
-  resultCount        Int             @default(0)
-  hasResults         Boolean         @default(false)
+  resultCount        Int        @default(0)
+  hasResults         Boolean    @default(false)
   searchRadiusMeters Int?
-  
-  latitude           Float?
-  longitude          Float?
-  
-  userId             String?
-  user               User?           @relation(fields: [userId], references: [id])
-  anonymousId        String?
-  
-  locationNodeId     String?
-  locationNode       LocationNode?   @relation(fields: [locationNodeId], references: [id])
-  
-  parkingClusterId   String?
-  parkingCluster     ParkingCluster? @relation(fields: [parkingClusterId], references: [id])
-  
-  eventId            String?
-  event              Event?          @relation(fields: [eventId], references: [id])
-  
-  searchedAt         DateTime        @default(now())
-  metadata           Json?
-  
-  recommendations    Recommendation[]
+
+  latitude  Float?
+  longitude Float?
+
+  userId      String?
+  user        User?   @relation(fields: [userId], references: [id])
+  anonymousId String?
+
+  locationNodeId String?
+  locationNode   LocationNode? @relation(fields: [locationNodeId], references: [id])
+
+  parkingClusterId String?
+  parkingCluster   ParkingCluster? @relation(fields: [parkingClusterId], references: [id])
+
+  eventId String?
+  event   Event?  @relation(fields: [eventId], references: [id])
+
+  searchedAt DateTime @default(now())
+  metadata   Json?
+
+  recommendations Recommendation[]
 
   @@index([searchedAt])
   @@index([userId])
@@ -417,31 +438,31 @@ model SearchLog {
 }
 
 model Recommendation {
-  id                 BigInt                    @id @default(autoincrement())
-  
+  id BigInt @id @default(autoincrement())
+
   recommendationType RecommendationType
   score              Float
-  confidenceScore    Int                       @default(50)
-  rankPosition       Int?                      
+  confidenceScore    Int                @default(50)
+  rankPosition       Int?
   explanation        String?
-  
-  interaction        RecommendationInteraction?
-  
-  userId             String?
-  user               User?                     @relation(fields: [userId], references: [id])
-  anonymousId        String?
-  
-  parkingClusterId   String
-  parkingCluster     ParkingCluster            @relation(fields: [parkingClusterId], references: [id])
-  
-  eventId            String?
-  event              Event?                    @relation(fields: [eventId], references: [id])
-  
-  searchLogId        BigInt?
-  searchLog          SearchLog?                @relation(fields: [searchLogId], references: [id])
-  
-  metadata           Json?
-  createdAt          DateTime                  @default(now())
+
+  interaction RecommendationInteraction?
+
+  userId      String?
+  user        User?   @relation(fields: [userId], references: [id])
+  anonymousId String?
+
+  parkingClusterId String
+  parkingCluster   ParkingCluster @relation(fields: [parkingClusterId], references: [id])
+
+  eventId String?
+  event   Event?  @relation(fields: [eventId], references: [id])
+
+  searchLogId BigInt?
+  searchLog   SearchLog? @relation(fields: [searchLogId], references: [id])
+
+  metadata  Json?
+  createdAt DateTime @default(now())
 
   @@index([createdAt])
   @@index([userId])
@@ -452,25 +473,81 @@ model Recommendation {
 }
 
 model AuditLog {
-  id             BigInt          @id @default(autoincrement())
-  
-  action         AuditAction
-  userId         String
-  user           User            @relation(fields: [userId], references: [id])
-  
-  entityType     AuditEntityType
-  entityId       String          
-  
-  oldValues      Json?
-  newValues      Json?
-  
-  reason         String?         
-  ipAddress      String?
-  userAgent      String?
-  
-  createdAt      DateTime        @default(now())
+  id BigInt @id @default(autoincrement())
+
+  action AuditAction
+  userId String
+  user   User        @relation(fields: [userId], references: [id])
+
+  entityType AuditEntityType
+  entityId   String
+
+  oldValues Json?
+  newValues Json?
+
+  reason    String?
+  ipAddress String?
+  userAgent String?
+
+  createdAt DateTime @default(now())
 
   @@index([entityType, entityId])
   @@index([userId])
   @@index([createdAt])
+}
+
+model PointOfInterest {
+  id      BigInt   @id @default(autoincrement())
+  slug    String   @unique @db.VarChar(255)
+  name    String   @db.VarChar(255)
+  aliases String[]
+
+  category POICategory
+  type     String      @db.VarChar(100)
+
+  latitude  Decimal                                   @db.Decimal(10, 7)
+  longitude Decimal                                   @db.Decimal(10, 7)
+  geom      Unsupported("geography(Geometry, 4326)")?
+
+  locationNodeId String
+  locationNode   LocationNode @relation(fields: [locationNodeId], references: [id])
+
+  parkingRelevanceScore Int    @default(50) @db.SmallInt
+  searchVolume          BigInt @default(0)
+
+  dataSourceId String
+  dataSource   DataSource @relation(fields: [dataSourceId], references: [id])
+
+  isVerified Boolean @default(false)
+  metadata   Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  associations POIParkingAssociation[]
+
+  @@index([name])
+  @@index([category, parkingRelevanceScore(sort: Desc)])
+  @@index([locationNodeId])
+}
+
+model POIParkingAssociation {
+  id BigInt @id @default(autoincrement())
+
+  pointOfInterestId BigInt
+  pointOfInterest   PointOfInterest @relation(fields: [pointOfInterestId], references: [id])
+
+  parkingClusterId String
+  parkingCluster   ParkingCluster @relation(fields: [parkingClusterId], references: [id])
+
+  walkingDistanceMeters  Int
+  walkingDurationSeconds Int
+
+  associationScore  Float
+  isDynamicFallback Boolean  @default(false)
+  lastComputedAt    DateTime @default(now())
+
+  @@unique([pointOfInterestId, parkingClusterId])
+  @@index([pointOfInterestId, associationScore(sort: Desc)])
+  @@index([lastComputedAt])
 }

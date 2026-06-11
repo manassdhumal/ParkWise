@@ -1,0 +1,67 @@
+[
+  {
+    "slug": "bandra-station-0",
+    "name": "Bandra Station",
+    "aliases": [
+      "Bandra Terminus",
+      "BS"
+    ],
+    "category": "TRANSPORT",
+    "type": "station",
+    "latitude": 19.055,
+    "longitude": 72.845,
+    "locationNodeId": "123e4567-e89b-12d3-a456-426614174000",
+    "dataSourceId": "123e4567-e89b-12d3-a456-426614174001",
+    "parkingRelevanceScore": 50,
+    "searchVolume": 0,
+    "isVerified": false,
+    "metadata": {
+      "name": "Bandra Station",
+      "railway": "station",
+      "alt_name": "Bandra Terminus"
+    }
+  },
+  {
+    "slug": "reliance-corporate-park-1",
+    "name": "Reliance Corporate Park",
+    "aliases": [
+      "RCP"
+    ],
+    "category": "RETAIL",
+    "type": "commercial",
+    "latitude": 19.06,
+    "longitude": 72.85,
+    "locationNodeId": "123e4567-e89b-12d3-a456-426614174000",
+    "dataSourceId": "123e4567-e89b-12d3-a456-426614174001",
+    "parkingRelevanceScore": 50,
+    "searchVolume": 0,
+    "isVerified": false,
+    "metadata": {
+      "name": "Reliance Corporate Park",
+      "building": "commercial",
+      "office": "company"
+    }
+  },
+  {
+    "slug": "inorbit-mall-vashi-2",
+    "name": "Inorbit Mall Vashi",
+    "aliases": [
+      "Inorbit",
+      "IMV"
+    ],
+    "category": "RETAIL",
+    "type": "mall",
+    "latitude": 19.065,
+    "longitude": 72.855,
+    "locationNodeId": "123e4567-e89b-12d3-a456-426614174000",
+    "dataSourceId": "123e4567-e89b-12d3-a456-426614174001",
+    "parkingRelevanceScore": 50,
+    "searchVolume": 0,
+    "isVerified": false,
+    "metadata": {
+      "name": "Inorbit Mall Vashi",
+      "shop": "mall",
+      "short_name": "Inorbit"
+    }
+  }
+]

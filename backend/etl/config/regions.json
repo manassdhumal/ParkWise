@@ -1,0 +1,32 @@
+{
+  "mmr": {
+    "name": "Mumbai Metropolitan Region",
+    "bbox": [72.75, 18.75, 73.30, 19.45],
+    "cities": [
+      "Mumbai",
+      "Navi Mumbai",
+      "Thane",
+      "Kalyan-Dombivli",
+      "Mira-Bhayandar",
+      "Vasai-Virar",
+      "Ulhasnagar",
+      "Bhiwandi-Nizampur",
+      "Panvel"
+    ],
+    "overpassFilters": [
+      "place=suburb",
+      "railway=station",
+      "aeroway=terminal",
+      "shop=mall",
+      "amenity=hospital",
+      "tourism=attraction",
+      "leisure=stadium",
+      "office=company",
+      "building=commercial",
+      "amenity=bus_station",
+      "public_transport=station",
+      "highway=primary",
+      "highway=secondary"
+    ]
+  }
+}
